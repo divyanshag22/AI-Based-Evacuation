@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AI Emergency Evacuation</title>
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h1 class="text-center mb-4">AI Emergency Evacuation</h1>
+    <div class="row">
+        
+        <div class="col-md-4">
+            <div class="control-panel mb-3">
+                <h4><i class="fas fa-sliders-h me-2"></i>Controls</h4>
+
+                
+                <label class="form-label">Grid Size:
+                    <span id="gridSizeValueX">10</span> × <span id="gridSizeValueY">10</span>
+                </label>
+                <input id="gridSize" type="range" class="form-range" min="5" max="20" value="10">
+
+                
+                <div class="mb-3 mt-4">
+                    <label class="form-label">Path‑finding Algorithm:</label>
+                    <select id="algoSelect" class="form-select">
+                        <option value="astar" selected>A*</option>
+                        <option value="dijkstra">Dijkstra</option>
+                    </select>
+                </div>
+
+               
+                <h5 class="mt-4 mb-2">Add Elements:</h5>
+                <div class="element-selector">
+                  
+                    <button class="btn btn-outline-primary element-btn" data-type="person" data-subtype="adult"><i class="fas fa-person me-1"></i>Adult</button>
+                    <button class="btn btn-outline-primary element-btn" data-type="person" data-subtype="child"><i class="fas fa-child me-1"></i>Child</button>
+                    <button class="btn btn-outline-primary element-btn" data-type="person" data-subtype="elderly"><i class="fas fa-blind me-1"></i>Elderly</button>
+                    <button class="btn btn-outline-primary element-btn" data-type="person" data-subtype="injured"><i class="fas fa-wheelchair me-1"></i>Injured</button>
+                   
+                    <button class="btn btn-outline-secondary element-btn" data-type="obstacle"><i class="fas fa-cube me-1"></i>Obstacle</button>
+                    <button class="btn btn-outline-success element-btn" data-type="exit"><i class="fas fa-door-open me-1"></i>Exit</button>
+                  
+                    <button class="btn btn-outline-danger element-btn" data-type="fire"><i class="fas fa-fire me-1"></i>Fire</button>
+                    <button class="btn btn-outline-info element-btn" data-type="flood"><i class="fas fa-water me-1"></i>Flood</button>
+                    <button class="btn btn-outline-warning element-btn" data-type="earthquake"><i class="fas fa-mountain me-1"></i>Quake</button>
+                    <button class="btn btn-outline-dark element-btn" data-type="blackout"><i class="fas fa-lightbulb me-1"></i>Blackout</button>
+                    <button class="btn btn-outline-secondary element-btn" data-type="gas_leak"><i class="fas fa-smog me-1"></i>Gas Leak</button>
+                    <button class="btn btn-outline-success element-btn" data-type="chemical_spill"><i class="fas fa-flask me-1"></i>Chemical</button>
+                </div>
+
+              
+                <div id="hazardControls" class="mt-2" style="display:none;">
+                    <label class="form-label">Hazard Severity (<span id="hazardSeverityValue">5</span>)</label>
+                    <input id="hazardSeverity" type="range" class="form-range" min="1" max="10" value="5">
+                </div>
+
+               
+                <div class="d-grid gap-2 mt-3">
+                    <button id="calculateBtn" class="btn btn-primary"><i class="fas fa-route me-1"></i>Calculate Routes</button>
+                    <button id="clearBtn" class="btn btn-danger"><i class="fas fa-trash-alt me-1"></i>Clear All</button>
+                </div>
+            </div>
+
+           
+            <div class="stats-panel">
+                <h4><i class="fas fa-chart-bar me-2"></i>Statistics</h4>
+                <div id="statsContent"><p class="text-muted mb-0">Calculate routes to see statistics.</p></div>
+            </div>
+        </div>
+
+        
+        <div class="col-md-8"><div id="grid" class="grid-container"></div></div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
